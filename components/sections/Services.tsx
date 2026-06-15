@@ -18,7 +18,7 @@ const spans: Record<string, string> = {
 
 export function Services() {
   return (
-    <Section id="expertises" labelledBy="services-title" tone="ivory">
+    <Section id="expertises" labelledBy="services-title" tone="canvas">
       <Container>
         <div className="max-w-2xl">
           <Reveal>
@@ -27,7 +27,7 @@ export function Services() {
           <Reveal delay={0.05}>
             <h2
               id="services-title"
-              className="mt-6 font-display text-[clamp(2rem,4vw,3.1rem)] leading-[1.1] text-ink"
+              className="mt-6 font-display text-[clamp(2rem,4vw,3.1rem)] leading-[1.1] text-charcoal"
             >
               Cinq expertises, un seul niveau d’exigence.
             </h2>

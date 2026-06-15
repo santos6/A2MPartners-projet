@@ -61,14 +61,12 @@ export function Header() {
     };
   }, [open, closeMenu]);
 
-  const onDark = !scrolled && !open;
-
   return (
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-500",
         scrolled
-          ? "border-b border-hairline bg-ivory/85 backdrop-blur-md"
+          ? "border-b border-hairline bg-canvas/85 backdrop-blur-md"
           : "border-b border-transparent bg-transparent",
       )}
     >
@@ -79,7 +77,7 @@ export function Header() {
             aria-label="A2M Partners — accueil"
             className="rounded-sm"
           >
-            <Logo tone={onDark ? "dark" : "light"} />
+            <Logo />
           </a>
 
           {/* Navigation bureau */}
@@ -89,12 +87,7 @@ export function Header() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className={cn(
-                      "link-underline text-sm font-medium transition-colors",
-                      onDark
-                        ? "text-cloud/80 hover:text-ivory"
-                        : "text-slate/80 hover:text-ink",
-                    )}
+                    className="link-underline text-sm font-medium text-slate/80 transition-colors hover:text-charcoal"
                   >
                     {link.label}
                   </a>
@@ -104,10 +97,7 @@ export function Header() {
           </nav>
 
           <div className="hidden lg:block">
-            <Button
-              href="#contact"
-              variant={onDark ? "outline-dark" : "primary"}
-            >
+            <Button href="#contact" variant="primary">
               Prendre rendez-vous
             </Button>
           </div>
@@ -120,10 +110,7 @@ export function Header() {
             aria-label="Ouvrir le menu"
             aria-expanded={open}
             aria-controls="menu-mobile"
-            className={cn(
-              "inline-flex h-11 w-11 items-center justify-center rounded-md transition-colors lg:hidden",
-              onDark ? "text-ivory hover:bg-white/10" : "text-ink hover:bg-ink/5",
-            )}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-charcoal transition-colors hover:bg-charcoal/5 lg:hidden"
           >
             <Menu size={24} strokeWidth={1.5} aria-hidden="true" />
           </button>
@@ -138,16 +125,16 @@ export function Header() {
           role="dialog"
           aria-modal="true"
           aria-label="Menu de navigation"
-          className="fixed inset-0 z-50 flex flex-col bg-ink text-cloud lg:hidden"
+          className="fixed inset-0 z-50 flex flex-col bg-canvas text-charcoal lg:hidden"
         >
           <Container>
             <div className="flex h-18 items-center justify-between py-4">
-              <Logo tone="dark" />
+              <Logo />
               <button
                 type="button"
                 onClick={closeMenu}
                 aria-label="Fermer le menu"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ivory transition-colors hover:bg-white/10"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-md text-charcoal transition-colors hover:bg-charcoal/5"
               >
                 <X size={24} strokeWidth={1.5} aria-hidden="true" />
               </button>
@@ -162,7 +149,7 @@ export function Header() {
                     <a
                       href={link.href}
                       onClick={closeMenu}
-                      className="block border-b border-white/10 py-4 font-display text-2xl text-ivory transition-colors hover:text-champagne"
+                      className="block border-b border-hairline py-4 font-display text-2xl text-charcoal transition-colors hover:text-champagne-deep"
                     >
                       {link.label}
                     </a>

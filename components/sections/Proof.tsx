@@ -8,7 +8,7 @@ import { proof } from "@/lib/content";
 
 export function Proof() {
   return (
-    <Section id="resultats" labelledBy="proof-title" tone="ivory">
+    <Section id="resultats" labelledBy="proof-title" tone="surface">
       <Container>
         <div className="max-w-2xl">
           <Reveal>
@@ -17,7 +17,7 @@ export function Proof() {
           <Reveal delay={0.05}>
             <h2
               id="proof-title"
-              className="mt-6 font-display text-[clamp(2rem,4vw,3.1rem)] leading-[1.1] text-ink"
+              className="mt-6 font-display text-[clamp(2rem,4vw,3.1rem)] leading-[1.1] text-charcoal"
             >
               {proof.title}
             </h2>
@@ -35,11 +35,11 @@ export function Proof() {
             {proof.stats.map((stat) => (
               <div
                 key={stat.label}
-                className="bg-paper px-6 py-10 text-center"
+                className="bg-canvas px-6 py-10 text-center"
               >
                 <dt className="sr-only">{stat.label}</dt>
                 <dd>
-                  <span className="block font-display text-[clamp(2.5rem,5vw,3.5rem)] leading-none text-ink">
+                  <span className="block font-display text-[clamp(2.5rem,5vw,3.5rem)] leading-none text-charcoal">
                     <StatCounter
                       value={stat.value}
                       prefix={stat.prefix}
@@ -66,11 +66,11 @@ export function Proof() {
                   aria-hidden="true"
                   className="text-champagne-deep"
                 />
-                <blockquote className="mt-5 flex-1 font-display text-lg leading-relaxed text-ink">
+                <blockquote className="mt-5 flex-1 font-display text-lg leading-relaxed text-charcoal">
                   « {testimonial.quote} »
                 </blockquote>
                 <figcaption className="mt-6 border-t border-hairline pt-5">
-                  <div className="font-medium text-ink">
+                  <div className="font-medium text-charcoal">
                     {testimonial.author}
                   </div>
                   <div className="text-sm text-mist">{testimonial.role}</div>

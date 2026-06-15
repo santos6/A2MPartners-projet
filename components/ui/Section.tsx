@@ -1,17 +1,17 @@
 import { cn } from "@/lib/utils";
 
-type Tone = "ivory" | "ink" | "ink-deep";
+type Tone = "canvas" | "surface" | "wash";
 
 const tones: Record<Tone, string> = {
-  ivory: "bg-ivory text-slate",
-  ink: "bg-ink text-cloud",
-  "ink-deep": "bg-ink-deep text-cloud",
+  canvas: "bg-canvas text-slate",
+  surface: "bg-surface text-slate",
+  wash: "bg-wash text-slate",
 };
 
 export function Section({
   id,
   labelledBy,
-  tone = "ivory",
+  tone = "canvas",
   className,
   children,
 }: {

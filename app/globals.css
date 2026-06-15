@@ -5,18 +5,23 @@
    Tokens exposés à Tailwind v4 via @theme.
    ============================================================ */
 @theme {
-  /* Couleurs */
-  --color-ink: #0b1220; /* encre / nuit — fond sombre principal */
-  --color-ink-deep: #070b12; /* encre profonde — méthode, footer */
-  --color-slate: #1a2332; /* ardoise — texte sur fond clair */
-  --color-ivory: #f7f6f2; /* ivoire — fond clair principal */
-  --color-paper: #ffffff; /* blanc — cartes sur ivoire */
-  --color-champagne: #c9a86a; /* accent (sur fond sombre) */
-  --color-champagne-deep: #a8854c; /* accent / texte sur fond clair (AA) */
-  --color-mist: #6e7682; /* texte secondaire sur clair */
-  --color-mist-dark: #97a0af; /* texte secondaire sur sombre */
-  --color-cloud: #e9ebef; /* texte courant sur sombre */
-  --color-hairline: #e6e3da; /* filets / bordures sur clair */
+  /* Surfaces (thème clair) */
+  --color-canvas: #f7f5ef; /* blanc cassé chaud — fond principal */
+  --color-surface: #ffffff; /* blanc pur — sections alternées */
+  --color-wash: #f1e8d6; /* voile champagne — bandeau d'accent */
+  --color-paper: #ffffff; /* blanc — cartes */
+
+  /* Texte (charbon chaud, neutre) */
+  --color-charcoal: #1b1e24; /* titres / texte fort */
+  --color-slate: #41464f; /* corps */
+  --color-mist: #6e7682; /* texte secondaire */
+
+  /* Accent champagne */
+  --color-champagne: #c9a86a; /* filets, aplats, gros titres accent */
+  --color-champagne-deep: #7e5f26; /* texte / icônes accent sur clair (AA partout, ≥5:1) */
+
+  /* Filets */
+  --color-hairline: #e6e0d3; /* bordures / séparateurs */
 
   /* Typographie — 3 rôles */
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
@@ -36,7 +41,7 @@
   }
 
   body {
-    background-color: var(--color-ivory);
+    background-color: var(--color-canvas);
     color: var(--color-slate);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -59,8 +64,8 @@
   }
 
   ::selection {
-    background-color: color-mix(in srgb, var(--color-champagne) 32%, transparent);
-    color: var(--color-ink);
+    background-color: color-mix(in srgb, var(--color-champagne) 38%, transparent);
+    color: var(--color-charcoal);
   }
 
   :focus-visible {

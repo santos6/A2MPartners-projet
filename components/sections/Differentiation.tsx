@@ -7,9 +7,9 @@ import { differentiation } from "@/lib/content";
 
 export function Differentiation() {
   return (
-    <Section labelledBy="diff-title" tone="ink" className="isolate overflow-hidden">
+    <Section labelledBy="diff-title" tone="surface" className="isolate overflow-hidden">
       <div
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.06]"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.35]"
         aria-hidden="true"
       >
         <Guilloche className="absolute -right-1/4 top-1/2 h-[140%] w-[80%] -translate-y-1/2" />
@@ -18,18 +18,18 @@ export function Differentiation() {
       <Container>
         <div className="relative max-w-2xl">
           <Reveal>
-            <Eyebrow tone="dark">{differentiation.eyebrow}</Eyebrow>
+            <Eyebrow>{differentiation.eyebrow}</Eyebrow>
           </Reveal>
           <Reveal delay={0.05}>
             <h2
               id="diff-title"
-              className="mt-6 font-display text-[clamp(2rem,4vw,3.1rem)] leading-[1.1] text-ivory"
+              className="mt-6 font-display text-[clamp(2rem,4vw,3.1rem)] leading-[1.1] text-charcoal"
             >
               {differentiation.title}
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="mt-5 text-lg leading-relaxed text-mist-dark">
+            <p className="mt-5 text-lg leading-relaxed text-mist">
               {differentiation.lead}
             </p>
           </Reveal>
@@ -40,14 +40,14 @@ export function Differentiation() {
             const Icon = item.icon;
             return (
               <Reveal key={item.title} delay={i * 0.08}>
-                <div className="flex h-full flex-col border-t border-white/15 pt-6">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-white/[0.06] text-champagne ring-1 ring-white/10">
+                <div className="flex h-full flex-col border-t border-hairline pt-6">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-wash text-champagne-deep ring-1 ring-champagne-deep/15">
                     <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
                   </span>
-                  <h3 className="mt-5 font-display text-xl text-ivory">
+                  <h3 className="mt-5 font-display text-xl text-charcoal">
                     {item.title}
                   </h3>
-                  <p className="mt-3 text-[0.95rem] leading-relaxed text-mist-dark">
+                  <p className="mt-3 text-[0.95rem] leading-relaxed text-mist">
                     {item.description}
                   </p>
                 </div>

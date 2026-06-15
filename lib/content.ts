@@ -40,11 +40,11 @@ export const navLinks: NavLink[] = [
 
 /* ----------------------------- Hero ----------------------------- */
 export const hero = {
-  eyebrow: "Cabinet de conseil & transformation",
+  eyebrow: "Cabinet de conseil & innovation",
   titleLine1: "Conseiller les décideurs.",
   titleLine2: "Sécuriser leur futur.",
   subtitle:
-    "A2M Partners accompagne dirigeants et organisations dans leurs décisions les plus stratégiques — du conseil au leadership, de l’intelligence artificielle à la cybersécurité et à la blockchain.",
+    "A2M Partners accompagne les dirigeants et les organisations dans la définition et la mise en œuvre de leurs orientations stratégiques, en conjuguant expertise en leadership, intelligence artificielle, cybersécurité et blockchain.",
   primaryCta: { label: "Prendre rendez-vous", href: "#contact" },
   secondaryCta: { label: "Découvrir nos expertises", href: "#expertises" },
   trustLabel: "Aux côtés des comités exécutifs et des organisations en transformation",

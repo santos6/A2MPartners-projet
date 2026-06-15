@@ -4,13 +4,7 @@ import { cn } from "@/lib/utils";
  * Wordmark A2M Partners : marque « sceau » (losanges imbriqués — nod au
  * guilloché / aux scellés de sécurité) + logotype Fraunces / Geist.
  */
-export function Logo({
-  tone = "light",
-  className,
-}: {
-  tone?: "light" | "dark";
-  className?: string;
-}) {
+export function Logo({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <svg
@@ -18,7 +12,7 @@ export function Logo({
         height="26"
         viewBox="0 0 24 24"
         aria-hidden="true"
-        className="text-champagne"
+        className="text-champagne-deep"
       >
         <path
           d="M12 1.5 22.5 12 12 22.5 1.5 12Z"
@@ -38,20 +32,8 @@ export function Logo({
         <circle cx="12" cy="12" r="1.35" fill="currentColor" />
       </svg>
       <span className="flex items-baseline gap-1.5 leading-none">
-        <span
-          className={cn(
-            "font-display text-[1.4rem]",
-            tone === "dark" ? "text-ivory" : "text-ink",
-          )}
-        >
-          A2M
-        </span>
-        <span
-          className={cn(
-            "font-sans text-[0.72rem] font-medium uppercase tracking-[0.24em]",
-            tone === "dark" ? "text-mist-dark" : "text-mist",
-          )}
-        >
+        <span className="font-display text-[1.4rem] text-charcoal">A2M</span>
+        <span className="font-sans text-[0.72rem] font-medium uppercase tracking-[0.24em] text-mist">
           Partners
         </span>
       </span>

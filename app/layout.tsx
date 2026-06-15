@@ -45,7 +45,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1220",
+  themeColor: "#f7f5ef",
   colorScheme: "light",
 };
 
@@ -57,10 +57,10 @@ export default function RootLayout({
       lang="fr"
       className={`${GeistSans.variable} ${GeistMono.variable}`}
     >
-      <body className="bg-ivory text-slate antialiased">
+      <body className="bg-canvas text-slate antialiased">
         <a
           href="#contenu"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-ivory"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-charcoal focus:px-4 focus:py-2 focus:text-sm focus:text-canvas"
         >
           Aller au contenu principal
         </a>

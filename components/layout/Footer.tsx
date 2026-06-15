@@ -7,20 +7,20 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-ink-deep text-cloud">
+    <footer className="border-t border-hairline bg-canvas text-slate">
       <Container>
         <div className="grid gap-12 py-16 sm:py-20 lg:grid-cols-12 lg:gap-8">
           {/* Marque */}
           <div className="lg:col-span-4">
-            <Logo tone="dark" />
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-mist-dark">
+            <Logo />
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-mist">
               {brand.baseline}
             </p>
             <a
               href={brand.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 rounded-md border border-white/15 px-4 py-2 text-sm text-cloud transition-colors hover:border-champagne/50 hover:text-champagne"
+              className="mt-6 inline-flex items-center gap-2 rounded-md border border-hairline px-4 py-2 text-sm text-slate transition-colors hover:border-champagne-deep/50 hover:text-champagne-deep"
             >
               <Linkedin size={16} strokeWidth={1.5} aria-hidden="true" />
               LinkedIn
@@ -29,7 +29,7 @@ export function Footer() {
 
           {/* Expertises */}
           <nav aria-label="Expertises" className="lg:col-span-3">
-            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-champagne">
+            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-champagne-deep">
               Expertises
             </h2>
             <ul className="mt-5 space-y-3">
@@ -37,7 +37,7 @@ export function Footer() {
                 <li key={service.id}>
                   <a
                     href="#expertises"
-                    className="text-sm text-mist-dark transition-colors hover:text-cloud"
+                    className="text-sm text-mist transition-colors hover:text-charcoal"
                   >
                     {service.label}
                   </a>
@@ -48,7 +48,7 @@ export function Footer() {
 
           {/* Cabinet */}
           <nav aria-label="Le cabinet" className="lg:col-span-2">
-            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-champagne">
+            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-champagne-deep">
               Cabinet
             </h2>
             <ul className="mt-5 space-y-3">
@@ -56,7 +56,7 @@ export function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-sm text-mist-dark transition-colors hover:text-cloud"
+                    className="text-sm text-mist transition-colors hover:text-charcoal"
                   >
                     {link.label}
                   </a>
@@ -67,14 +67,14 @@ export function Footer() {
 
           {/* Contact */}
           <div className="lg:col-span-3">
-            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-champagne">
+            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-champagne-deep">
               Contact
             </h2>
-            <ul className="mt-5 space-y-4 text-sm text-mist-dark">
+            <ul className="mt-5 space-y-4 text-sm text-mist">
               <li>
                 <a
                   href={`mailto:${brand.email}`}
-                  className="group inline-flex items-center gap-2.5 transition-colors hover:text-cloud"
+                  className="group inline-flex items-center gap-2.5 transition-colors hover:text-charcoal"
                 >
                   <Mail size={16} strokeWidth={1.5} aria-hidden="true" />
                   {brand.email}
@@ -93,14 +93,14 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-white/10 py-8 text-sm text-mist-dark sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 border-t border-hairline py-8 text-sm text-mist sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} {brand.name}. Tous droits réservés.</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {footer.legal.map((link) => (
               <li key={link.label}>
                 <a
                   href={link.href}
-                  className="transition-colors hover:text-cloud"
+                  className="transition-colors hover:text-charcoal"
                 >
                   {link.label}
                 </a>

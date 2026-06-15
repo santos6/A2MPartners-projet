@@ -13,9 +13,9 @@ type Status = "idle" | "submitting" | "success";
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
 
 const fieldClass =
-  "w-full rounded-md border border-white/15 bg-white/[0.04] px-4 py-3 text-cloud placeholder:text-mist-dark/70 transition-colors focus:border-champagne focus:bg-white/[0.06] focus-visible:outline-none";
+  "w-full rounded-md border border-hairline bg-canvas px-4 py-3 text-charcoal placeholder:text-mist/70 transition-colors focus:border-champagne-deep focus:bg-surface focus-visible:outline-none";
 const labelClass =
-  "mb-2 block font-mono text-xs uppercase tracking-[0.14em] text-mist-dark";
+  "mb-2 block font-mono text-xs uppercase tracking-[0.14em] text-mist";
 
 export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
@@ -50,19 +50,19 @@ export function Contact() {
   }
 
   return (
-    <Section id="contact" labelledBy="contact-title" tone="ink">
+    <Section id="contact" labelledBy="contact-title" tone="wash">
       <Container>
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
           {/* Colonne information */}
           <div>
-            <Eyebrow tone="dark">{contact.eyebrow}</Eyebrow>
+            <Eyebrow>{contact.eyebrow}</Eyebrow>
             <h2
               id="contact-title"
-              className="mt-6 font-display text-[clamp(2rem,4vw,3.1rem)] leading-[1.1] text-ivory"
+              className="mt-6 font-display text-[clamp(2rem,4vw,3.1rem)] leading-[1.1] text-charcoal"
             >
               {contact.title}
             </h2>
-            <p className="mt-5 max-w-md text-lg leading-relaxed text-mist-dark">
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-slate">
               {contact.lead}
             </p>
 
@@ -70,22 +70,22 @@ export function Contact() {
               <li>
                 <a
                   href={`mailto:${brand.email}`}
-                  className="group inline-flex items-center gap-3 text-cloud transition-colors hover:text-champagne"
+                  className="group inline-flex items-center gap-3 text-slate transition-colors hover:text-champagne-deep"
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/[0.06] text-champagne ring-1 ring-white/10">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-surface text-champagne-deep ring-1 ring-hairline">
                     <Mail size={18} strokeWidth={1.5} aria-hidden="true" />
                   </span>
                   {brand.email}
                 </a>
               </li>
-              <li className="flex items-center gap-3 text-cloud">
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/[0.06] text-champagne ring-1 ring-white/10">
+              <li className="flex items-center gap-3 text-slate">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-surface text-champagne-deep ring-1 ring-hairline">
                   <Phone size={18} strokeWidth={1.5} aria-hidden="true" />
                 </span>
                 {brand.phone}
               </li>
-              <li className="flex items-center gap-3 text-cloud">
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/[0.06] text-champagne ring-1 ring-white/10">
+              <li className="flex items-center gap-3 text-slate">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-surface text-champagne-deep ring-1 ring-hairline">
                   <MapPin size={18} strokeWidth={1.5} aria-hidden="true" />
                 </span>
                 {brand.address}
@@ -94,7 +94,7 @@ export function Contact() {
           </div>
 
           {/* Colonne formulaire */}
-          <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8">
+          <div className="rounded-2xl border border-hairline bg-surface p-6 shadow-[0_28px_70px_-44px_rgba(27,30,36,0.3)] sm:p-8">
             {status === "success" ? (
               <div
                 role="status"
@@ -105,19 +105,19 @@ export function Contact() {
                   size={48}
                   strokeWidth={1.25}
                   aria-hidden="true"
-                  className="text-champagne"
+                  className="text-champagne-deep"
                 />
-                <h3 className="mt-5 font-display text-2xl text-ivory">
+                <h3 className="mt-5 font-display text-2xl text-charcoal">
                   Message envoyé.
                 </h3>
-                <p className="mt-3 max-w-sm text-mist-dark">
+                <p className="mt-3 max-w-sm text-mist">
                   Merci de votre confiance. Nos équipes reviennent vers vous sous
                   48 heures ouvrées.
                 </p>
                 <button
                   type="button"
                   onClick={() => setStatus("idle")}
-                  className="link-underline mt-6 text-sm font-medium text-champagne"
+                  className="link-underline mt-6 text-sm font-medium text-champagne-deep"
                 >
                   Envoyer un autre message
                 </button>
@@ -138,10 +138,10 @@ export function Contact() {
                       aria-required="true"
                       aria-invalid={Boolean(errors.name)}
                       aria-describedby={errors.name ? "name-error" : undefined}
-                      className={cn(fieldClass, errors.name && "border-red-400/70")}
+                      className={cn(fieldClass, errors.name && "border-red-500")}
                     />
                     {errors.name && (
-                      <p id="name-error" className="mt-2 text-sm text-red-300">
+                      <p id="name-error" className="mt-2 text-sm text-red-600">
                         {errors.name}
                       </p>
                     )}
@@ -160,10 +160,10 @@ export function Contact() {
                       aria-required="true"
                       aria-invalid={Boolean(errors.email)}
                       aria-describedby={errors.email ? "email-error" : undefined}
-                      className={cn(fieldClass, errors.email && "border-red-400/70")}
+                      className={cn(fieldClass, errors.email && "border-red-500")}
                     />
                     {errors.email && (
-                      <p id="email-error" className="mt-2 text-sm text-red-300">
+                      <p id="email-error" className="mt-2 text-sm text-red-600">
                         {errors.email}
                       </p>
                     )}
@@ -191,10 +191,14 @@ export function Contact() {
                       id="subject"
                       name="subject"
                       defaultValue={contact.subjects[0]}
-                      className={cn(fieldClass, "appearance-none")}
+                      className={fieldClass}
                     >
                       {contact.subjects.map((subject) => (
-                        <option key={subject} value={subject} className="bg-ink">
+                        <option
+                          key={subject}
+                          value={subject}
+                          className="bg-surface text-charcoal"
+                        >
                           {subject}
                         </option>
                       ))}
@@ -217,11 +221,11 @@ export function Contact() {
                     className={cn(
                       fieldClass,
                       "resize-y",
-                      errors.message && "border-red-400/70",
+                      errors.message && "border-red-500",
                     )}
                   />
                   {errors.message && (
-                    <p id="message-error" className="mt-2 text-sm text-red-300">
+                    <p id="message-error" className="mt-2 text-sm text-red-600">
                       {errors.message}
                     </p>
                   )}
@@ -241,7 +245,7 @@ export function Contact() {
                   />
                 </Button>
 
-                <p className="mt-4 text-xs leading-relaxed text-mist-dark">
+                <p className="mt-4 text-xs leading-relaxed text-mist">
                   En envoyant ce formulaire, vous acceptez d’être recontacté par
                   A2M Partners. Vos données restent strictement confidentielles.
                 </p>
