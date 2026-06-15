@@ -25,6 +25,9 @@ build.log
 # vercel
 .vercel
 
+# claude code (config locale)
+.claude/
+
 # env files
 .env*.local
 .env
